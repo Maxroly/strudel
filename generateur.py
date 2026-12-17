@@ -51,7 +51,7 @@ def mesure_percussions():
             kick[position] = "bd"
     if random.random() < 0.25:
         snare[7] = "sd"
-    hats = ["hh" if random.random() < 0.8 else "~" for _ in range(8)]
+    hats = ["hh" if random.random() < 0.5 else "~" for _ in range(8)]
     return kick, snare, hats
 
 
