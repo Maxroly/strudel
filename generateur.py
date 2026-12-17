@@ -16,6 +16,7 @@ ACCORDS = {
     "Em": (("e1", "g1", "b1"), ("e3", "g3", "b3")) # Mi mineur
 }
 
+# Enchainement d'accords possibles pour générer le morceau
 PROGRESSIONS = (
     ("C", "Am", "F", "G"),
     ("C", "G", "Am", "F"),
@@ -29,7 +30,11 @@ PROGRESSIONS = (
     ("G", "D", "Em", "C"),
 )
 
-PIANOS = ("gm_piano", "gm_epiano1", "gm_epiano2")
+PIANOS = (
+    "gm_piano", 
+    "gm_epiano1", 
+    "gm_epiano2"
+)
 BASSES = (
     "gm_acoustic_bass",
     "gm_electric_bass_finger",
