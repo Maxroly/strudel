@@ -6,10 +6,14 @@ import re
 
 
 ACCORDS = {
-    "C": (("c2", "e2", "g2"), ("c4", "e4", "g4")),
-    "Am": (("a1", "c2", "e2"), ("a3", "c4", "e4")),
-    "F": (("f1", "a1", "c2"), ("f3", "a3", "c4")),
-    "G": (("g1", "b1", "d2"), ("g3", "b3", "d4")),
+    "C": (("c2", "e2", "g2"), ("c4", "e4", "g4")), # Do majeur
+    "Am": (("a1", "c2", "e2"), ("a3", "c4", "e4")), # La mineur
+    "A": (("a1", "c#2", "e2"), ("a3", "c#4", "e4")), # La majeur
+    "F": (("f1", "a1", "c2"), ("f3", "a3", "c4")), # Fa majeur
+    "G": (("g1", "b1", "d2"), ("g3", "b3", "d4")), # Sol majeur
+    "D": (("d1", "f#1", "a1"), ("d3", "f#3", "a3")), # Ré majeur
+    "Dm": (("d1", "f1", "a1"), ("d3", "f3", "a3")), # Ré mineur
+    "Em": (("e1", "g1", "b1"), ("e3", "g3", "b3")) # Mi mineur
 }
 
 PROGRESSIONS = (
@@ -17,6 +21,20 @@ PROGRESSIONS = (
     ("C", "G", "Am", "F"),
     ("Am", "F", "C", "G"),
     ("F", "C", "G", "Am"),
+    ("Em", "F", "G", "Am"),
+    ("Em", "C", "G", "D"),
+    ("C", "F", "G"),
+    ("G", "C", "D"),
+    ("G", "Em", "C", "D"),
+    ("G", "D", "Em", "C"),
+)
+
+PIANOS = ("gm_piano", "gm_epiano1", "gm_epiano2")
+BASSES = (
+    "gm_acoustic_bass",
+    "gm_electric_bass_finger",
+    "gm_electric_bass_pick",
+    "gm_synth_bass_2",
 )
 
 
@@ -59,6 +77,13 @@ def generer_morceau(precedent=""):
         tempos.remove(int(ancien_tempo.group(1)))
     tempo = random.choice(tempos)
     progression = random.choice(PROGRESSIONS)
+    instrument_basse = random.choice(BASSES)
+    instrument_piano = random.choice(PIANOS)
+    volume_kick = random.randint(40, 55) / 100
+    volume_snare = random.randint(25, 40) / 100
+    volume_hats = random.randint(12, 25) / 100
+    volume_basse = random.randint(25, 40) / 100
+    volume_piano = random.randint(20, 35) / 100
     kicks, snares, hats, basses, pianos = [], [], [], [], []
 
     for nom_accord in progression:
@@ -73,11 +98,11 @@ def generer_morceau(precedent=""):
     return f"""// Tempo : {tempo} BPM | Accords : {" - ".join(progression)}
 setcpm({tempo}/4)
 
-const kick = s("{motif(kicks)}").gain(0.5)
-const snare = s("{motif(snares)}").gain(0.35)
-const hats = s("{motif(hats)}").gain(0.2)
-const basse = note("{motif(basses)}").s("gm_synth_bass_2").gain(0.35)
-const piano = note("{motif(pianos)}").s("gm_epiano2").gain(0.3)
+const kick = s("{motif(kicks)}").gain({volume_kick})
+const snare = s("{motif(snares)}").gain({volume_snare})
+const hats = s("{motif(hats)}").gain({volume_hats})
+const basse = note("{motif(basses)}").s("{instrument_basse}").gain({volume_basse})
+const piano = note("{motif(pianos)}").s("{instrument_piano}").gain({volume_piano})
 
 stack(kick, snare, hats, basse, piano)
 """
